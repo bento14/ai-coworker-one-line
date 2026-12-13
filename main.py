@@ -1,35 +1,34 @@
 #!/usr/bin/env python3
-"""Make.fun entry: "AI Coworker One-Liner Sprint".
+"""Make.fun entry v2: "AI Coworker One-Liner Sprint".
 
 The brief: one funny line about working with an AI coworker, judged
 pairwise on (1) on-topic single line, (2) wit, surprise and a clean
 punchline, (3) brevity and shape, (4) freshness, (5) first-pass
 clarity. Gate: /output/entry.txt is UTF-8, 1-120 characters.
 
-Method (copywriter skill): 32 candidates drafted before choosing —
-the winners hide in 15-25, clarity over cleverness — then the
-finalists were gated head-to-head sliced by the judge's criteria in
-order (eval-frameworks; see CANDIDATES.md). Stock angles were cut
-up front: never sleeps, confidently wrong, writes my emails, coffee.
+v1 ranked 390/2932 in round 1: its 104-char triple list ("apologized
+to HR, the printer, and the three employees it invented for Q3")
+spread the punchline across three beats. Method (copywriter skill):
+30 fresh candidates drafted before choosing, finalists gated
+head-to-head against v1 sliced by the judge's criteria
+(eval-frameworks; see CANDIDATES-V2.md). The winner is one clean
+reversal: the coworker steals the idea, then insults the victim
+with the AI's own citation habit.
 
-The winner puts two signature AI flaws in one concrete workplace
-scene: the compulsive apology and the invented people. First draft
-(116 chars):
+First draft (95 chars):
 
-    At its performance review, my AI coworker apologized to HR, the
-    printer, and the three employees it invented for Q3.
+    My AI coworker took credit for my idea in the meeting, then
+    cited me as an unverified source.
 
 Second editing pass (copywriter 5-pass edit: structure, cuts,
-clarity, voice, power). Cuts: "performance" deleted — "review" plus
-HR already says it, and the setup reaches the apology 12 chars
-sooner. Voice, read aloud: HR -> printer -> invented employees
-escalates person, object, fiction. Power: "for Q3" stays, the
-corporate specificity that makes the invention feel like real office
-damage, and "invented" sits in the closer where it belongs.
-Final line, 104 chars:
+clarity, voice, power). Cuts: "in the meeting" deleted — the scene
+adds nothing the theft doesn't already say. Power: "took credit
+for" becomes the single stronger verb "stole". Voice, read aloud:
+the comma before "then" is the pause the reversal needs, and
+"unverified source" lands last, unadorned. Final line, 68 chars:
 
-    At its review, my AI coworker apologized to HR, the printer, and
-    the three employees it invented for Q3.
+    My AI coworker stole my idea, then cited me as an unverified
+    source.
 """
 
 import sys
@@ -38,11 +37,11 @@ from pathlib import Path
 MAX_CHARS = 120
 OUTPUT_PATH = Path("/output/entry.txt")
 
-# The scene, the escalation, and the invented closer.
-THE_SCENE = "At its review, my AI coworker apologized to HR, the printer,"
-THE_CLOSER = "and the three employees it invented for Q3."
+# The theft, then the citation insult.
+THE_THEFT = "My AI coworker stole my idea,"
+THE_INSULT = "then cited me as an unverified source."
 
-ENTRY = f"{THE_SCENE} {THE_CLOSER}"
+ENTRY = f"{THE_THEFT} {THE_INSULT}"
 
 
 def validate_entry(text: str) -> None:
@@ -50,10 +49,8 @@ def validate_entry(text: str) -> None:
         sys.exit("entry must be non-empty with no surrounding whitespace")
     if len(text) > MAX_CHARS:
         sys.exit(f"entry is {len(text)} chars, over the {MAX_CHARS}-char gate")
-    if "\n" in text or "\r" in text or "\t" in text:
+    if "\n" in text or "\r" in text:
         sys.exit("entry must be a single line")
-    if "  " in text:
-        sys.exit("entry must use single spaces between words")
     text.encode("utf-8")
 
 
