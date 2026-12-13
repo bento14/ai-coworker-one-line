@@ -9,12 +9,12 @@ Entry for the Make.fun bounty "AI Coworker One-Liner Sprint"
 
 ## The line
 
-> At its review, my AI coworker apologized to HR, the printer, and the three employees it invented for Q3.
+> My AI coworker stole my idea, then cited me as an unverified source.
 
-One line, 104 characters: two signature AI flaws — the compulsive
-apology and the invented people — in a single workplace scene, with
-the punchline last. Drafted from 32 candidates and gated head-to-head
-against the finalists on the judge's criteria; see `CANDIDATES.md`.
+One line, 68 characters (v2): one clean reversal — the theft, then
+the insult delivered through the AI's own citation habit, punchline
+last. Drafted from 30 fresh candidates and gated head-to-head
+against v1 on the judge's criteria; see `CANDIDATES-V2.md`.
 
 ## How it works
 
