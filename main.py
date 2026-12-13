@@ -50,8 +50,10 @@ def validate_entry(text: str) -> None:
         sys.exit("entry must be non-empty with no surrounding whitespace")
     if len(text) > MAX_CHARS:
         sys.exit(f"entry is {len(text)} chars, over the {MAX_CHARS}-char gate")
-    if "\n" in text or "\r" in text:
+    if "\n" in text or "\r" in text or "\t" in text:
         sys.exit("entry must be a single line")
+    if "  " in text:
+        sys.exit("entry must use single spaces between words")
     text.encode("utf-8")
 
 
